@@ -99,5 +99,5 @@ Ukuran representasi piksel mentah sekitar 14,33 kali ukuran file JPEG asli. Perh
 | Model warna RGB, CMYK, HSI, HSV | `output_messi/04_model_warna.png` |
 | Morfologi (threshold 128, kernel 5×5) | `output_messi/05_morphology.png` |
 
-Uji numerik untuk kelima topik lulus. Untuk filter video, jalankan `1-Intro.py --mode video --video 0` dengan webcam, atau berikan file video sendiri. Tidak ada video asli yang diberikan untuk pengujian versi foto Messi.
+Uji numerik untuk kelima topik lulus. Video uji (zoom digital foto Messi, bukan rekaman pertandingan) berhasil diproses sebanyak 36 frame pada 12 fps, dan hasil tersimpan di `output_messi/01_video_demo.avi`. Untuk filter video nyata, jalankan `1-Intro.py --mode video --video 0` dengan webcam atau berikan file video sendiri. Pengujian webcam belum dilakukan.
 

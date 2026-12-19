@@ -69,7 +69,9 @@ def analyze(paths):
     return images
 
 
-def filter_video(source, color, show=True, max_frames=None):
+def filter_video(source, color, show=True, max_frames=None, output_name='video_filter.avi'):
+    if Path(output_name).name != output_name or not output_name.lower().endswith('.avi'):
+        raise ValueError('Nama output video harus berupa nama file .avi, tanpa direktori.')
     source = int(source) if str(source).isdigit() else str(source)
     cap = cv2.VideoCapture(source)
     # Fallback untuk input video lokal pada Windows dengan path Unicode.
@@ -94,10 +96,10 @@ def filter_video(source, color, show=True, max_frames=None):
             combined = np.hstack([frame, result])
             if writer is None:
                 h, w = combined.shape[:2]
-                writer = cv2.VideoWriter(str(OUT / 'video_filter.avi'), cv2.VideoWriter_fourcc(*'MJPG'), fps, (w, h))
+                writer = cv2.VideoWriter(str(OUT / output_name), cv2.VideoWriter_fourcc(*'MJPG'), fps, (w, h))
                 if not writer.isOpened():
                     writer.release()
-                    writer = cv2.VideoWriter('output_messi/video_filter.avi', cv2.VideoWriter_fourcc(*'MJPG'), fps, (w, h))
+                    writer = cv2.VideoWriter(str(Path(OUT.name) / output_name), cv2.VideoWriter_fourcc(*'MJPG'), fps, (w, h))
                 if not writer.isOpened():
                     raise RuntimeError('Gagal membuat video output.')
             writer.write(combined)
@@ -116,7 +118,7 @@ def filter_video(source, color, show=True, max_frames=None):
             writer.release()
         if show:
             cv2.destroyAllWindows()
-    print(f'{count} frame diproses. Hasil: {OUT.name}/video_filter.avi')
+    print(f'{count} frame diproses. Hasil: {OUT.name}/{output_name}')
     return count
 
 
@@ -129,9 +131,10 @@ def main():
     p.add_argument('--color', choices=RANGES, default='red')
     p.add_argument('--no-show', action='store_true')
     p.add_argument('--max-frames', type=int)
+    p.add_argument('--video-output', default='video_filter.avi', help='Nama file AVI di output_messi/')
     a = p.parse_args()
     if a.mode == 'video':
-        filter_video(a.video, a.color, not a.no_show, a.max_frames)
+        filter_video(a.video, a.color, not a.no_show, a.max_frames, a.video_output)
     else:
         images = analyze(a.images)
         mask, result = filter_color(images[0], a.color)

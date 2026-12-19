@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+output/video_filter.avi
+output_messi/video_filter.avi
+# Aset sintetis dan hasil demo lama; tidak dipakai dalam tugas foto Messi.
+output/
+assets/terang.jpg
+assets/gelap.jpg
+assets/kontras_rendah.jpg
+assets/morphology.png
+assets/demo_video.avi
+make_samples.py

@@ -1,0 +1,43 @@
+TUGAS PEKAN INI - Statistik 3 citra
+Statistik BGR dihitung dari semua channel; gray untuk intensitas.
+Catatan: citra terang dan kontras rendah merupakan variasi intensitas dari foto asli yang sama, bukan tiga pengambilan foto terpisah.
+
+lionel-messi-football-hd-wallpaper-uhdpaper.com-512@0@i.jpg
+  shape=(1080, 1920, 3), dtype=uint8, min=0, max=255, mean=62.06
+  grayscale: shape=(1080, 1920), dtype=uint8, min=0, max=255, mean=59.70, rentang=255
+
+messi_terang.png
+  shape=(1080, 1920, 3), dtype=uint8, min=25, max=255, mean=155.22
+  grayscale: shape=(1080, 1920), dtype=uint8, min=25, max=255, mean=152.28, rentang=230
+
+messi_kontras_rendah.png
+  shape=(1080, 1920, 3), dtype=uint8, min=100, max=160, mean=114.60
+  grayscale: shape=(1080, 1920), dtype=uint8, min=100, max=160, mean=114.05, rentang=60
+
+POTONGAN 8 x 8 grayscale - lionel-messi-football-hd-wallpaper-uhdpaper.com-512@0@i.jpg
+Gelap, baris=0, kolom=0
+[[0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]]
+Min=0, max=0, rentang=0
+Terang, baris=688, kolom=456
+[[255 255 255 255 255 255 255 255]
+ [255 255 255 255 255 255 255 255]
+ [255 255 255 255 255 255 255 255]
+ [255 255 255 255 255 255 255 255]
+ [255 255 255 255 255 255 255 255]
+ [255 255 255 255 255 255 255 255]
+ [255 255 255 255 255 255 255 255]
+ [255 255 255 255 255 255 255 255]]
+Min=255, max=255, rentang=0
+
+UKURAN DATA MENTAH vs FILE
+1080 x 1920 x 3 x 1 byte = 6220800 byte
+Ukuran file = 434202 byte
+Rasio kompresi = 6220800/434202 = 14.33:1
+Pengurangan ukuran = 93.02%
